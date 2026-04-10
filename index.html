@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhysicsPro: SHM & Circular Motion Simulation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="Khám phá liên hệ giữa chuyển động tròn và dao động điều hòa qua mô phỏng tương tác cao cấp.">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fas fa-atom pulse"></i>
+                <h1>Physics<span>Pro</span></h1>
+            </div>
+
+            <div class="control-group">
+                <h3><i class="fas fa-layer-group"></i> Chế độ mô phỏng</h3>
+                <div class="mode-selector">
+                    <button class="mode-btn active" data-mode="circular">
+                        <i class="fas fa-circle-notch"></i> Tròn & SHM
+                    </button>
+                    <button class="mode-btn" data-mode="spring">
+                        <i class="fas fa-wave-square"></i> Con lắc lò xo
+                    </button>
+                    <button class="mode-btn" data-mode="pendulum">
+                        <i class="fas fa-anchor"></i> Con lắc đơn
+                    </button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3><i class="fas fa-sliders-h"></i> Thông số vật lý</h3>
+                
+                <div class="slider-item">
+                    <div class="label-row">
+                        <span>Biên độ (A)</span>
+                        <span id="val-amplitude">100</span>
+                    </div>
+                    <input type="range" id="input-amplitude" min="20" max="150" value="100">
+                </div>
+
+                <div class="slider-item">
+                    <div class="label-row">
+                        <span>Tần số góc (ω)</span>
+                        <span id="val-omega">2.0</span>
+                    </div>
+                    <input type="range" id="input-omega" min="0.5" max="10" step="0.1" value="2.0">
+                </div>
+
+                <div class="slider-item">
+                    <div class="label-row">
+                        <span>Pha ban đầu (φ)</span>
+                        <span id="val-phase">0.0</span>
+                    </div>
+                    <input type="range" id="input-phase" min="-3.14" max="3.14" step="0.01" value="0">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3><i class="fas fa-play-circle"></i> Điều khiển</h3>
+                <div class="playback-controls">
+                    <button id="btn-prev" title="Lùi lại"><i class="fas fa-step-backward"></i></button>
+                    <button id="btn-play-pause" class="btn-primary"><i class="fas fa-play"></i></button>
+                    <button id="btn-next" title="Tiến tới"><i class="fas fa-step-forward"></i></button>
+                    <button id="btn-reset" title="Đặt lại"><i class="fas fa-undo"></i></button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3><i class="fas fa-chart-line"></i> Hiển thị đồ thị</h3>
+                <div class="graph-selector">
+                    <select id="graph-type">
+                        <option value="xt">Li độ - Thời gian (x-t)</option>
+                        <option value="vt">Vận tốc - Thời gian (v-t)</option>
+                        <option value="at">Gia tốc - Thời gian (a-t)</option>
+                        <option value="energy">Năng lượng - Thời gian (E-t)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="special-positions">
+                <div id="position-badge" class="badge">Vị trí: --</div>
+            </div>
+        </aside>
+
+        <!-- Main Display -->
+        <main class="main-stage">
+            <header class="stage-header">
+                <div class="status-indicator">
+                    <span class="dot"></span>
+                    <span id="status-text">Đang chạy</span>
+                </div>
+                <div class="data-readout">
+                    <div class="data-item">x: <span id="data-x">0.0</span> m</div>
+                    <div class="data-item">v: <span id="data-v">0.0</span> m/s</div>
+                    <div class="data-item">t: <span id="data-t">0.0</span> s</div>
+                </div>
+            </header>
+
+            <div class="canvas-container">
+                <div class="canvas-box simulation-box">
+                    <div class="canvas-label">Mô phỏng trực quan</div>
+                    <canvas id="simCanvas"></canvas>
+                </div>
+                <div class="canvas-box graph-box">
+                    <div class="canvas-label">Đồ thị thời gian thực</div>
+                    <canvas id="graphCanvas"></canvas>
+                </div>
+            </div>
+
+            <footer class="stage-footer">
+                <p><i class="fas fa-info-circle"></i> Sử dụng thanh trượt để thay đổi các đại lượng. Chú ý các vị trí biên và cân bằng.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
